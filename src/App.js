@@ -1,25 +1,52 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState, useRef, useEffect } from 'react';
+import FruitList from './FruitList';
+import { v4 as uuidv4 } from 'uuid';
+
+const LOCAL_STORAGE_KEY = 'friutApp.friuts'
 
 function App() {
+  const [fruits, setFruits] = useState([])
+  const fruitNameRef = useRef()
+
+  useEffect(() => {
+    const storedFriuts = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY))
+    if (storedFriuts) setFruits(storedFriuts)
+  }, [])
+
+  useEffect(() => {
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(fruits))
+  }, [fruits])
+
+  function toggleFruit(id) {
+    const newfruits = [...fruits]
+    const fruit = newfruits.find(fruit => fruit.id === id)
+    fruit.complete = !fruit.complete
+    setFruits(newfruits)
+  }
+
+  function handleAddFruits() {
+    const name = fruitNameRef.current.value
+    if (name === '') return
+    setFruits(prevFruits => {
+      return [...prevFruits, { id: uuidv4(), name: name, complete: false }]
+    })
+    fruitNameRef.current.value = null
+  }
+
+  function handleClearFruits() {
+    const newFruits = fruits.filter(fruit => !fruit.complete)
+    setFruits(newFruits)
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    <>
+      <FruitList fruits={fruits} toggleFruit={toggleFruit} />
+      <input ref={fruitNameRef} type="text" />
+      <button onClick={handleAddFruits}>Жагсаалт нэмэх</button>
+      <button onClick={handleClearFruits}>Арилгах</button>
+      <div>{fruits.filter(fruit => !fruit.complete).length} -ийг нэмсэн</div>
+    </>
+  )
 }
 
 export default App;
