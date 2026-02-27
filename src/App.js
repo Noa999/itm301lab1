@@ -39,13 +39,29 @@ function App() {
   }
 
   return (
-    <>
+    <div style={{ padding: '20px', maxWidth: '400px', margin: 'auto', fontFamily: 'Arial' }}>
+      <h2 style={{ textAlign: 'center' }}>🍎 Жимсний жагсаалт</h2>
       <FruitList fruits={fruits} toggleFruit={toggleFruit} />
-      <input ref={fruitNameRef} type="text" />
-      <button onClick={handleAddFruits}>Жагсаалт нэмэх</button>
-      <button onClick={handleClearFruits}>Арилгах</button>
-      <div>{fruits.filter(fruit => !fruit.complete).length} -ийг нэмсэн</div>
-    </>
+      <div style={{ marginTop: '10px', display: 'flex', gap: '5px' }}>
+        <input
+          ref={fruitNameRef}
+          type="text"
+          placeholder="Жимс нэмэх..."
+          style={{ padding: '8px', flex: 1, borderRadius: '4px', border: '1px solid #ccc' }}
+        />
+        <button
+          onClick={handleAddFruits}
+          style={{ padding: '8px 12px', backgroundColor: '#4CAF50', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
+        >Жагсаалт нэмэх</button>
+        <button
+          onClick={handleClearFruits}
+          style={{ padding: '8px 12px', backgroundColor: '#f44336', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
+        >Арилгах</button>
+      </div>
+      <div style={{ marginTop: '10px', color: 'gray' }}>
+        {fruits.filter(fruit => !fruit.complete).length} -ийг нэмсэн
+      </div>
+    </div>
   )
 }
 
